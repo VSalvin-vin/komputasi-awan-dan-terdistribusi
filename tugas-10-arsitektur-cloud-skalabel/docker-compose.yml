@@ -23,6 +23,12 @@ services:
   # tambahkan service "app4" di sini dengan pola yang sama, lalu tambahkan
   # "server app4:8000;" ke upstream block di nginx/nginx.conf.
 
+  app4:
+    build: ./app
+    environment:
+      - INSTANCE_ID=app4
+      - PORT=8000
+
   nginx:
     image: nginx:alpine
     ports:
@@ -33,3 +39,4 @@ services:
       - app1
       - app2
       - app3
+      - app4
