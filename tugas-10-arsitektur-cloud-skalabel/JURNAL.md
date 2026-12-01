@@ -7,7 +7,10 @@
 - Distribusi request per instance: ...
 
 ## Hasil Setelah Scale-up (4 instance)
-- Distribusi request per instance: ...
+- Distribusi request per instance: 
+  - Distribusi request per instance: app1 = 75, app2 = 75, app3 = 75, app4 = 75. Total 300 request, selesai dalam 2,62 detik (±115 req/s), tanpa request gagal.
+  - app4 ditambahkan saat app1–app3 tetap berjalan (app4 "Up About a minute", instance lain "Up 33 minutes"). Jatah tiap instance turun dari 100 menjadi 75 request.
+  - Durasinya sedikit lebih lama dari 3 instance karena semua container berbagi CPU di satu laptop, dan beban 300 request masih bisa ditangani 3 instance.
 
 ## Hasil Vertical Scaling (1 instance besar)
 - Latensi/kegagalan dibanding horizontal: ...
@@ -18,4 +21,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 01-12-2026 | ChatGPT | Apa saja faktor yang dapat menyebabkan horizontal scaling dengan 4 instance memiliki performa lebih lambat dibandingkan 3 instance? | AI memberikan beberapa kemungkinan, seperti keterbatasan CPU perangkat, penggunaan sumber daya bersama, overhead container, dan variasi hasil pengujian. | Mempertimbangkan faktor tersebut dalam pembahasan dengan mengacu pada hasil pengujian yang diperoleh. |
