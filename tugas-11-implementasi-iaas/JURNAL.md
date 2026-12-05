@@ -15,4 +15,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 05 Desember 2026 | Gemini | Untuk skenario jadwal backup otomatis, apakah cron saja cukup? atau perlu menambahkan perintah lain seperti curl atau rsync? | Cron hanya berfungsi sebagai penjadwal waktu, sehingga perlu menambahkan perintah rsync untuk menyalin data folder secara sinkron, sedangkan curl berfunsi untuk transfer data HTTP/API. | Menginstallasi paket rsync pada dockerfile dan menerapkannya pada provision.sh |
