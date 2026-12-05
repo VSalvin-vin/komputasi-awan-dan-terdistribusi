@@ -41,7 +41,27 @@ log "Provisioning dimulai - simulasi VM baru menyala"
 #     sleep 30
 #   done
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+# log "TODO: implementasikan skenario otomasi yang dipilih kelompok" (Skenario 1: Backup otomatis terjadwal)
+
+SOURCE_DIR="/data/penting"
+BACKUP_DIR="/data/backup"
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR/latest"
+
+if [ -z "$(ls -A "$SOURCE_DIR")" ]; then
+    echo "Data konfigurasi" > "$SOURCE_DIR/config.txt"
+    echo "Data transaksi awal" > "$SOURCE_DIR/transaksi.log"
+    log "File awal dibuat di $SOURCE_DIR"
+fi
+
+rsync -a "$SOURCE_DIR/" "$BACKUP_DIR/latest/"
+log "Backup awal selesai ke $BACKUP_DIR/latest"
+
+cat <<'EOF' > /etc/cron.d/backup-otomasi
+*/3 * * * * root rsync -a /data/penting/ /data/backup/latest/ && echo "$(date '+\%Y-\%m-\%d \%H:\%M:\%S') - Backup cron otomatis selesai ke /data/backup/latest" >> /opt/provision/provision.log
+EOF
+chmod 0644 /etc/cron.d/backup-otomasi
+service cron start || cron
+log "Jadwal cron backup aktif untuk setiap 3 menit"
 
 log "Provisioning selesai"
 
