@@ -1,7 +1,9 @@
 # Jurnal Proses — Tugas 11
 
 ## Pemilihan skenario otomasi
-- Skenario dipilih & alasan: ...
+- Skenario dipilih & alasan:
+- Skenario dipilih: Backup otomatis terjadwal.
+- Alasan: Kami memilih skenario backup otomatis karena pencadangan data merupakan salah satu kebutuhan penting dalam pengelolaan server. Dengan menggunakan cron, proses backup dapat dijalankan secara berkala tanpa perlu dilakukan secara manual. Selain itu, penggunaan rsync membantu proses penyalinan dan sinkronisasi file dari folder sumber ke folder tujuan.
 
 ## Kendala saat build/run
 - ...
