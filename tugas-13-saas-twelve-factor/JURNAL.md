@@ -1,7 +1,7 @@
 # Jurnal Proses — Tugas 13
 
 ## Proses audit
-- Pelanggaran yang ditemukan pertama kali vs yang baru ketemu setelah diskusi ulang: ...
+- Pelanggaran yang ditemukan pertama kali vs yang baru ketemu setelah diskusi ulang: Pada awal pemeriksaan, kelompok kami menemukan beberapa masalah pada bad_app.py, seperti username dan password database serta API key yang masih ditulis langsung di dalam kode. Selain itu, package requests juga belum dicantumkan pada file dependency. Setelah didiskusikan kembali, kami juga mengidentifikasi URL payment gateway yang masih ditulis langsung di kode dan penggunaan path log yang masih mengarah ke folder milik developer. Selanjutnya, kelompok mencocokkan setiap temuan dengan ketiga faktor Twelve-Factor App yang menjadi fokus tugas.
 
 ## Proses perbaikan
 - Kendala saat membuat `fixed_app.py`: ...
