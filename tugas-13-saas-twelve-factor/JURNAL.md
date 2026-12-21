@@ -12,4 +12,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 18 Desember 2026 | Gemini | Apa saja pelanggaran yang mungkin terjadi pada faktor I-III Twelve-Factor App dan cara memverifikasinya | Memberi gambaran umum pelanggaran serta cara memverifikasi | Memahami pelanggaran apa saja yang mungkin terjadi dan cara memverifikasinya sebelum memperbaiki kode |
