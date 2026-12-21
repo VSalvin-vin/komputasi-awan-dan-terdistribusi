@@ -2,6 +2,14 @@
 
 **Materi terkait:** Software as a Service (SaaS), Twelve-Factor App Methodology.
 
+**Kelompok:** 
+
+| Nama | NIM |
+|---|---|
+| Fahmi Fajar Maulana | 103072400069 | 
+| Muhammad Kelvin Firmansyah | 103072400096 |
+| Nayyara Aurelia Putri | 103072400097 |
+
 ## Studi Kasus
 
 Aplikasi SaaS sering **rusak saat dipindahkan** dari laptop developer ke lingkungan produksi ("kerja di laptop saya, kok di server error?"). Penyebab paling umum: konfigurasi hardcoded, dependency tidak terkunci versinya, dan asumsi lingkungan lokal yang tidak berlaku di server.
@@ -23,6 +31,18 @@ Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kateg
 - Kredensial atau URL database yang ditulis langsung di kode.
 - Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
 - Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
+
+## Ringkasan Hasil Audit
+| Faktor | Status Awal (bad_app.py) | Temuan Utama | Perbaikan & Verifikasi (fixed_app.py) | 
+|---|---|---|---|
+| Factor I — Codebase | Perlu perbaikan | Menyimpan kredensial (DATABASE_URL, PAYMENT_API_KEY) dan path lokal satu developer di dalam kode | Konfigurasi dipisah ke environment variable, rahasia lama perlu di rotate, dan file .env tidak di commit | 
+|Factor II — Dependencies | Gagal/tidak terdeklarasi | `requests` digunakan tanpa manifes dependensi maupun version pinning | Dideklarasi dengan `requests==2.32.3`. Sebelumnya terverifikasi gagal saat di uninstall `ModuleNotFoundError`, lalu berhasil saat diinstall ulang (2.32.3) | 
+| Factor III — Config (Temuan 1) | Pelanggaran kritis | Hardcoded kredensial (DATABASE_URL, PAYMENT_API_KEY), dan URL endpoint payment gateway | DATABASE_URL & PAYMENT_API_KEY dibaca via os.environ dan PAYMENT_API_URL dengan nilai default, serta URL DB tidak dicetak penuh |
+| Factor III — Config (Temuan 2) | Pelanggaran kritis | LOG_PATH mengarah ke path lokal developer (/Users/developer-a/foodgo/logs/app.log) | Dibaca via `os.environ.get("LOG_PATH", ...)` dengan default `logs/app.log`, folder dibuat otomatis, dan terverifikasi pindah ke `log-test\app.log` | 
+
+Bukti Percobaan & Hasil Verifikasi
+- **Factor II (Sebelum dan Sesudah)**: Penghapusan requests 2.32.3 memicu `ModuleNotFoundError: No Module named 'requests'` pada import requests. Setelah dilakukan instalasi ulang dengan `requests==2.32.3` program berhasil dan terkonfirmasi aktif pada pip show requests.
+- **Factor III (Fail-Fast & Override Config)**: Eksekusi tanpa `DATABASE_URL` mencetak pesan `Error: environment variable DATABASE_URL belum di-set`. Setelah  `$env:DATABASE_URL` dan `$env:PAYMENT_API_KEY` diisi, aplikasi berhasil berjalan dan menulis `Aplikasi dimulai` ke `.\logs\app.log`, lalu berhasil dialihkan ke `E:\codng\Microsoft VS Code\log-test\app.log` via `$env:LOG_PATH`.
 
 ## Struktur Submission
 
