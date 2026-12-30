@@ -15,4 +15,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 30 Desember 2026 | ChatGPT | Bagaimana cara melakukan deployment aplikasi Flask dari repository GitHub ke PythonAnywhere? | Mendapat arahan mengenai proses deployment menggunakan PythonAnywhere karena Render meminta kartu pembayaran. | Mengikuti tahapan deployment melalui PythonAnywhere menggunakan repository kelompok. |
