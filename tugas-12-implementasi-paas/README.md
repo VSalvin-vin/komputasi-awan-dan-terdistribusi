@@ -50,9 +50,38 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 ![Dashboard PythonAnywhere](bukti/dashboard-pythonanywhere.png)
 
-3. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+3. Tabel perbandingan tanggung jawab kami vs tanggung jawab platform
 
-4. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+| Komponen | IaaS (Tugas 11) | PaaS (PythonAnywhere) |
+|---|---|---|
+| Hardware, jaringan fisik, data center | Penyedia | Platform |
+| Virtualisasi | Penyedia | Platform |
+| Sistem operasi dan *patching* keamanan | Kami | Platform |
+| *Runtime* Python | Kami (instal sendiri) | Platform menyediakan, kami memilih versinya |
+| Web server dan konfigurasi port | Kami | Platform |
+| TLS/HTTPS | Kami (pasang dan perbarui sertifikat) | Platform menyediakan untuk domain `pythonanywhere.com` |
+| Dependensi aplikasi (`requirements.txt`) | Kami | Kami |
+| Kode aplikasi | Kami | Kami |
+| Konfigurasi aplikasi (file WSGI, *reload* aplikasi) | Kami | Kami |
+| Data, *secret*, dan keamanan akun | Kami | Kami |
+| Memantau *error log* dan batas pemakaian | Kami | Kami (log dan infrastrukturnya disediakan platform) |
+
+Kesimpulannya, dengan PaaS kami tidak perlu mengurus OS, *patching*, web server, port, dan sertifikat HTTPS. Namun kode, dependensi, data, dan konfigurasi aplikasi tetap menjadi tanggung jawab kami.
+
+4. Jika aplikasi membutuhkan library sistem operasi khusus
+
+Pada PythonAnywhere kami tidak memiliki akses *root*, sehingga tidak bisa memasang paket sistem (misalnya lewat `apt install`) atau driver khusus. Jika library yang dibutuhkan belum tersedia di platform, instalasi atau *import* di aplikasi bisa gagal. Pilihannya adalah mencari library Python alternatif, meminta penyedia menambahkannya, atau pindah ke IaaS/kontainer *custom*.
+
+IaaS atau kontainer *custom* (Tugas 11) lebih tepat jika:
+
+- Aplikasi membutuhkan paket sistem atau driver tertentu, misalnya driver database atau perangkat khusus.
+- Aplikasi membutuhkan versi OS atau library tertentu agar lingkungan pengembangan dan produksi sama.
+- Aplikasi perlu menjalankan layanan tambahan, *background process*, atau membuka port non-HTTP.
+- Tim perlu mengatur sendiri konfigurasi web server, jaringan, atau keamanan.
+
+Sebagai gantinya, tim harus mengurus sendiri lebih banyak hal. Pada kontainer, tim perlu memperbarui *base image* dan dependensi sistem. Pada IaaS, tim juga perlu mengurus *patching* OS. Driver yang berupa modul kernel umumnya tidak cukup dengan kontainer, karena kontainer memakai kernel milik *host*, sehingga membutuhkan VM (IaaS).
+
+PaaS lebih cocok untuk aplikasi web standar seperti aplikasi Flask FoodGo ini, yang dependensinya cukup dipasang lewat `pip`.
 
 ## Struktur Submission
 
