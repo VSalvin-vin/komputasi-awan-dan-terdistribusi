@@ -52,21 +52,17 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 3. Tabel perbandingan tanggung jawab kami vs tanggung jawab platform
 
-| Komponen | IaaS (Tugas 11) | PaaS (PythonAnywhere) |
+| Komponen | Tanggung jawab kami | Tanggung jawab platform (PythonAnywhere) |
 |---|---|---|
-| Hardware, jaringan fisik, data center | Penyedia | Platform |
-| Virtualisasi | Penyedia | Platform |
-| Sistem operasi dan *patching* keamanan | Kami | Platform |
-| *Runtime* Python | Kami (instal sendiri) | Platform menyediakan, kami memilih versinya |
-| Web server dan konfigurasi port | Kami | Platform |
-| TLS/HTTPS | Kami (pasang dan perbarui sertifikat) | Platform menyediakan untuk domain `pythonanywhere.com` |
-| Dependensi aplikasi (`requirements.txt`) | Kami | Kami |
-| Kode aplikasi | Kami | Kami |
-| Konfigurasi aplikasi (file WSGI, *reload* aplikasi) | Kami | Kami |
-| Data, *secret*, dan keamanan akun | Kami | Kami |
-| Memantau *error log* dan batas pemakaian | Kami | Kami (log dan infrastrukturnya disediakan platform) |
-
-Kesimpulannya, dengan PaaS kami tidak perlu mengurus OS, *patching*, web server, port, dan sertifikat HTTPS. Namun kode, dependensi, data, dan konfigurasi aplikasi tetap menjadi tanggung jawab kami.
+| Hardware, jaringan, virtualisasi | - | Ya |
+| Sistem operasi dan *patching* keamanan | - | Ya |
+| Web server dan konfigurasi port | - | Ya |
+| TLS/HTTPS domain `pythonanywhere.com` | - | Ya |
+| *Runtime* Python | Memilih versi | Menyediakan |
+| Kode aplikasi | Ya | - |
+| Dependensi (`requirements.txt`) | Ya | - |
+| Konfigurasi WSGI dan *reload* aplikasi | Ya | - |
+| Data, *secret*, dan keamanan akun | Ya | - |
 
 4. Jika aplikasi membutuhkan library sistem operasi khusus
 
